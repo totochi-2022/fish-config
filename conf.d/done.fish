@@ -40,7 +40,7 @@ function __done_run_powershell_script
 
         set cmd (string escape $argv)
 
-        eval "$powershell_exe -Command $cmd"
+        eval "$powershell_exe -NoProfile -Command $cmd"  # -NoProfile: プロファイル（carapace）を読まない・速い（2026-12-05 totochi で足した）
     end
 end
 
