@@ -94,8 +94,9 @@ function __done_get_focused_window_id
     else if type -q xprop
         and test -n "$DISPLAY"
         # Test that the X server at $DISPLAY is running
-        and xprop -grammar >/dev/null 2>&1
-        xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2
+        # 1 秒で打ち切る: WSLg の X が返事をしないと xprop が止まり、fish の立ち上げごと止まった（Ctrl+C まで出ない。2026-12-12 totochi）
+        and timeout 1 xprop -grammar >/dev/null 2>&1
+        timeout 1 xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2
     else if uname -a | string match --quiet --ignore-case --regex microsoft
         __done_run_powershell_script '
 Add-Type @"
